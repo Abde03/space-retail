@@ -1,0 +1,19 @@
+.questions .board h2 { grid-column: 1 / 5; padding-left: var(--pad); position: sticky; top: 96px; align-self: start; }
+.questions .list { grid-column: 5 / 13; display: grid; gap: var(--gap); }
+.questions details { background: var(--surface-1); transition: background-color 240ms ease; }
+.questions summary { list-style: none; cursor: pointer; min-height: 72px; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: var(--lead); line-height: 1.35; letter-spacing: 0; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary i { position: relative; flex: none; width: 16px; height: 16px; }
+.questions summary i::before, .questions summary i::after { content: ''; position: absolute; left: 0; top: 6.5px; width: 16px; height: 3px; background: currentColor; transition: transform 240ms var(--ease-out); }
+.questions summary i::after { transform: rotate(90deg); }
+.questions details[open] { background: var(--blue); color: #fff; }
+.questions details[open] summary i::after { transform: none; }
+.questions details[open] :focus-visible { outline-color: #fff; outline-offset: -4px; }
+.questions details p { padding: 0 24px 28px; max-width: 64ch; }
+@media (hover: hover) { .questions details:not([open]):hover { background: var(--surface-2); } }
+@media (max-width: 900px) {
+  .questions .board h2 { grid-column: 1 / -1; position: static; margin-bottom: 24px; }
+  .questions .list { grid-column: 1 / -1; }
+  .questions summary { min-height: 64px; padding-inline: 20px; }
+  .questions details p { padding-inline: 20px; }
+}

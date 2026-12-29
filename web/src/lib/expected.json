@@ -1,0 +1,141 @@
+{
+ "supermarket": {
+  "n_tracks": 40,
+  "funnel": [
+   40,
+   37,
+   28
+  ],
+  "zones": [
+   {
+    "zone_id": "z1",
+    "visitors": 18,
+    "stoppers": 5,
+    "median_stop": 6.9333333333,
+    "total_dwell": 66.9316666667
+   },
+   {
+    "zone_id": "z2",
+    "visitors": 29,
+    "stoppers": 20,
+    "median_stop": 5.4003333333,
+    "total_dwell": 284.5343333333
+   },
+   {
+    "zone_id": "z3",
+    "visitors": 26,
+    "stoppers": 14,
+    "median_stop": 4.9328333333,
+    "total_dwell": 232.5336666667
+   },
+   {
+    "zone_id": "z4",
+    "visitors": 2,
+    "stoppers": 1,
+    "median_stop": 3.1993333333,
+    "total_dwell": 4.1326666667
+   }
+  ],
+  "transitions": [
+   [
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    6,
+    0
+   ],
+   [
+    0,
+    8,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "profiles": [
+   "On passe sans s'arrêter",
+   "Très fréquenté",
+   "Dans la moyenne",
+   "Peu visité"
+  ],
+  "insights": [
+   "Rayon 4 : zone froide"
+  ]
+ },
+ "tableware": {
+  "n_tracks": 6,
+  "funnel": [
+   6,
+   6,
+   6
+  ],
+  "zones": [
+   {
+    "zone_id": "z1",
+    "visitors": 3,
+    "stoppers": 3,
+    "median_stop": 7.2992833333,
+    "total_dwell": 67.6187
+   },
+   {
+    "zone_id": "z2",
+    "visitors": 2,
+    "stoppers": 1,
+    "median_stop": 5.4887833333,
+    "total_dwell": 20.0867
+   },
+   {
+    "zone_id": "z3",
+    "visitors": 3,
+    "stoppers": 3,
+    "median_stop": 31.1807833333,
+    "total_dwell": 99.1481333333
+   },
+   {
+    "zone_id": "z4",
+    "visitors": 3,
+    "stoppers": 3,
+    "median_stop": 14.9487833333,
+    "total_dwell": 39.8239166667
+   }
+  ],
+  "transitions": [
+   [
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "profiles": [],
+  "insights": []
+ }
+}

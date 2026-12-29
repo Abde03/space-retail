@@ -1,0 +1,48 @@
+.how { padding-inline: 0; max-width: none; }
+.how-top {
+  display: grid; grid-template-columns: 7fr 5fr; gap: 24px var(--gap); align-items: end;
+  padding: 0 calc(var(--gap) + var(--pad)) 48px; max-width: 1760px; margin-inline: auto;
+}
+.how-top .lead { max-width: 30em; }
+.how-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.how-field {
+  display: grid; grid-template-rows: auto 1fr; gap: 40px; justify-items: start;
+  padding: clamp(32px, 4vw, 64px) var(--pad) 48px; background: var(--surface-1);
+}
+.how-field.mid { background: var(--inverse-muted); }
+.how-field.on-blue { background: var(--blue); color: #fff; }
+.how-field.on-dark { background: var(--inverse); color: #fff; }
+.how-words h3 { margin-bottom: 12px; }
+.how-words p { max-width: 26em; }
+
+.how-card { width: min(300px, 100%); background: #fff; color: var(--ink); }
+.how-still { position: relative; aspect-ratio: 1; overflow: hidden; }
+.how-still > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.how-still img { transition: scale 700ms var(--ease-soft); }
+.how-still svg { transition: scale 700ms var(--ease-soft); }
+.how-facts { padding: 16px 16px 20px; min-height: 172px; font-size: var(--small); line-height: 1.4; }
+.how-who { font-size: var(--body); font-weight: 600; margin-bottom: 8px; }
+.how-facts li { padding-block: 3px; color: var(--ink-muted); }
+.how-facts li:last-child { color: var(--ink); font-weight: 600; }
+
+.how-box { fill: none; stroke: #fff; stroke-width: 7; }
+.how-foot { fill: var(--blue); stroke: #fff; stroke-width: 6; }
+.how-path-edge, .how-path, .how-other { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.how-path-edge { stroke: #fff; stroke-width: 19; }
+.how-path { stroke: var(--blue); stroke-width: 10; }
+.how-other { stroke: #fff; stroke-width: 7; }
+.how-zone { fill: var(--blue); fill-opacity: 0.45; }
+
+@media (hover: hover) {
+  .how-field:hover :is(.how-still img, .how-still svg) { scale: 1.05; }
+}
+@media (max-width: 1055px) {
+  .how-strip { grid-template-columns: 1fr 1fr; }
+  .how-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 671px) {
+  .how-strip { grid-template-columns: 1fr; }
+  .how-field { gap: 28px; padding: 32px 28px 40px; }
+  .how-words { grid-row: 1; }
+  .how-facts { min-height: 0; }
+}

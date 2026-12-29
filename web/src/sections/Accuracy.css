@@ -1,0 +1,33 @@
+.accuracy .head { grid-column: span 6; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 380px; }
+.accuracy .head .lead { max-width: 46ch; }
+.accuracy .count { grid-column: span 6; display: grid; gap: 24px; align-content: space-between; }
+.accuracy .count .bar { grid-template-columns: 128px minmax(0, 1fr); }
+.accuracy .count .fill i { height: 40px; }
+.accuracy .count .value { width: 56px; font-size: var(--headline); }
+.accuracy .bar[data-tone='before'] .fill i { background: #8c8c8c; }
+.accuracy .bar[data-tone='now'] .fill i { background: var(--blue); }
+.accuracy .bar[data-tone='real'] .fill i { background: var(--ink); }
+.accuracy .mark { grid-column: span 3; display: flex; flex-direction: column; gap: 12px; min-height: 280px; }
+.accuracy .mark .big { font-size: var(--display-xl); font-weight: 300; line-height: 1; letter-spacing: -0.5px; padding-bottom: 32px; }
+.accuracy .mark h3 { font-size: var(--lead); line-height: 1.3; }
+.accuracy .real { grid-column: span 4; }
+.accuracy .photo { grid-column: span 4; min-height: 280px; }
+.accuracy .photo img { position: absolute; inset: 0; }
+.accuracy .weak { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; }
+.accuracy .weak ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }
+@media (max-width: 1056px) {
+  .accuracy .head, .accuracy .count, .accuracy .weak { grid-column: 1 / -1; }
+  .accuracy .head { min-height: 300px; }
+  .accuracy .mark { grid-column: span 6; min-height: 240px; }
+  .accuracy .photo { grid-column: 1 / -1; min-height: 0; aspect-ratio: 16 / 9; }
+  .accuracy .weak { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .accuracy .head { min-height: 0; }
+  .accuracy .mark { min-height: 0; padding: 16px; }
+  .accuracy .mark .big { padding-bottom: 20px; }
+  .accuracy .mark h3 { font-size: 18px; }
+  .accuracy .real { grid-column: 1 / -1; padding: var(--pad); }
+  .accuracy .count .bar { grid-template-columns: 84px minmax(0, 1fr); }
+  .accuracy .weak ul { grid-template-columns: minmax(0, 1fr); }
+}
