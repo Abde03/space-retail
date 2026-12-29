@@ -119,10 +119,7 @@ PyTorch dépasse la longueur de chemin maximale de Windows dans un dossier profo
 
 ## Fonctionnement
 
-```mermaid
-flowchart LR
-    V[Vidéo] --> R[Rayons proposés] --> A[Votre accord] --> D[Détection] --> S[Suivi] --> C[Visites et arrêts] --> I[Conseils]
-```
+**Vidéo** → **rayons proposés** → **votre accord** → **détection** → **suivi** → **visites et arrêts** → **conseils**
 
 | Étape | Technologie | Fichier |
 |---|---|---|
