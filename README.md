@@ -17,9 +17,9 @@
 
 **[Voir la démo](https://retail.abde.live/#demo)** · **[Essayer avec une vidéo](https://retail.abde.live/#live)** · **[Installer](#installation)** · **[Mesures et limites](docs/mesures.md)**
 
-</div>
+**Français** · [English](README.en.md)
 
-> **In English:** Space Retail turns video from one fixed shop camera into customer paths, shelf stops, heatmaps and advice. It finds the shelves itself and asks you to approve each one. Try it in your browser at **[retail.abde.live](https://retail.abde.live/?lang=en)**: your video never leaves your computer. The rest of this page is in French.
+</div>
 
 ## Ce que l'outil montre
 
