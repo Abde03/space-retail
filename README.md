@@ -154,7 +154,7 @@ The comparison was checked on simulated stores: with nothing changed, 3 of 59 co
 > [!IMPORTANT]
 > Totals are **paths, not unique shoppers**: someone lost from view can be counted twice. Proposed shelves must be checked, and the advice gives leads, not proven causes.
 
-Every measurement, the method and the detailed limits are in [docs/mesures.md](docs/mesures.md) (in French).
+Every measurement, the method and the detailed limits are in [docs/measurements.md](docs/measurements.md).
 
 ## Development
 
@@ -209,7 +209,7 @@ Processing is local. In the annotated video, the top of each detected figure is 
 
 ## Licenses and credits
 
-The code in this repository is under the [AGPL-3.0](LICENSE) license. The demo videos keep their own licenses, listed in [docs/mesures.md](docs/mesures.md) and at the bottom of the site.
+The code in this repository is under the [AGPL-3.0](LICENSE) license. The demo videos keep their own licenses, listed in [docs/measurements.md](docs/measurements.md) and at the bottom of the site.
 
 The shelf model is published as MIT by its author, but it derives from YOLO11, and so from Ultralytics. Ultralytics YOLO is under AGPL-3.0, and the VideoMAE weights are for non-commercial use. For a paying client, plan for an Ultralytics license and other weights for the actions.
 

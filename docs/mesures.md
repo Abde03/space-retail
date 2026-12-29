@@ -1,6 +1,6 @@
 # Mesures et limites
 
-[← Retour au README](../README.fr.md)
+[← Retour au README](../README.fr.md) · [English](measurements.md) · **Français**
 
 Tout ce qui a été mesuré, comment, et ce que l'outil ne sait pas faire.
 

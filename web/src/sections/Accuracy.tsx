@@ -4,7 +4,7 @@ import { Bars } from '../components/proof/Bars'
 import tableware from '../components/proof/tableware.jpg'
 import './Accuracy.css'
 
-// Every figure comes from docs/mesures.md: supermarket clip, minutes 7 to 10, resolution 960.
+// Every figure comes from docs/measurements.md: supermarket clip, minutes 7 to 10, resolution 960.
 const rise = (i: number) => ({ 'data-rise': true, style: { '--i': i } as CSSProperties })
 
 export function Accuracy() {
