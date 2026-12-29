@@ -69,7 +69,7 @@ export function ZoneEditor({ polygon, onChange }: { polygon: Point[]; onChange: 
       : polygon.map(([x, y], i) => (i === corner ? [clamp(x + dx), clamp(y + dy)] : [x, y])))
   }
   const centre: Point = [
-    polygon.reduce((s, p) => s + p[0], 0) / 4, polygon.reduce((s, p) => s + p[1], 0) / 4]
+    polygon.reduce((s, p) => s + p[0], 0) / polygon.length, polygon.reduce((s, p) => s + p[1], 0) / polygon.length]
   const place = ([x, y]: Point) => ({ left: `${x * 100}%`, top: `${y * 100}%` })
   const keys = t({ en: 'arrow keys to move', fr: 'flèches pour déplacer' })
 
@@ -83,7 +83,9 @@ export function ZoneEditor({ polygon, onChange }: { polygon: Point[]; onChange: 
       </button>
       {polygon.map((p, i) => (
         <button type="button" key={i} className="handle" data-corner={i} style={place(p)}
-          aria-label={`${t(CORNERS[i])}, ${keys}`} onKeyDown={(e) => key(e, i)} />
+          aria-label={`${polygon.length === 4 ? t(CORNERS[i]) : t({
+            en: `Corner ${i + 1} of ${polygon.length}`, fr: `Coin ${i + 1} sur ${polygon.length}`,
+          })}, ${keys}`} onKeyDown={(e) => key(e, i)} />
       ))}
     </div>
   )

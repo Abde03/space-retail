@@ -37,7 +37,9 @@ L'environnement est placé hors du projet, car PyTorch dépasse la longueur de c
 
 ## Site de présentation
 
-Le dossier `web/` contient un site (Vite, React, TypeScript), en français et en anglais : il explique l'outil et propose une démo interactive sur deux vidéos publiques déjà analysées. Aucun serveur Python n'est nécessaire. Le visiteur peut dessiner sa propre zone : les chiffres sont recalculés dans le navigateur. Il ne peut pas envoyer de vidéo.
+Le dossier `web/` contient un site (Vite, React, TypeScript), en français et en anglais : il explique l'outil et propose une démo interactive sur deux vidéos publiques déjà analysées. Aucun serveur Python n'est nécessaire. Le visiteur peut dessiner sa propre zone : les chiffres sont recalculés dans le navigateur.
+
+**Essayez en direct :** le visiteur peut aussi analyser un extrait ou les 30 premières secondes de sa propre vidéo. Tout se passe dans son navigateur (ONNX Runtime, avec la carte graphique si possible) : la vidéo n'est jamais envoyée. Il accepte, corrige ou refuse les rayons trouvés, comme dans l'application. Sur téléphone, un message renvoie à la démo.
 
 ```powershell
 npm --prefix web install
@@ -50,6 +52,8 @@ npm --prefix web run dev
 - **Coordonnées affichées :** `web/src/config.ts`. Un champ vide reste masqué.
 - **Publier sur Vercel :** importer ce dépôt et garder les réglages proposés, `vercel.json` s'occupe du reste. Ailleurs, `npm --prefix web run build` crée `web/dist`, à déposer chez n'importe quel hébergeur de fichiers.
 - **Mettre à jour la démo :** `scripts/export_web.py` relit les analyses de `data/sessions`. Ne jamais y ajouter une vidéo de vrais clients : les personnes non détectées ne sont pas floutées.
+- **Modèles de l'analyse en direct :** `scripts/export_models.py` convertit les deux modèles dans `web/public/models` (demande `pip install onnx`).
+- **Même suivi :** `web/src/live` reprend `tracking.py`, `stitch.py` et `shelves.py`. Après un changement, relancer `scripts/export_live_test.py` et `scripts/export_live_shelves.py`, puis les tests : le navigateur doit suivre les mêmes personnes que Python à partir des mêmes détections. Il analyse en 640 pixels quand l'ordinateur est trop lent pour 960, et voit alors moins bien les personnes éloignées.
 - **Mêmes calculs :** `npm --prefix web test` vérifie que la version du navigateur donne les chiffres de `analytics.py` sur les deux extraits.
 
 ## Fonctionnement

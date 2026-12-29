@@ -8,6 +8,8 @@ type Props = {
   stopS: number; onStopS: (s: number) => void
   onFocus: (zone: string | null) => void
   mine: string; kind: 'shelf' | 'staff'; onKind: (k: 'shelf' | 'staff') => void; onReset: () => void
+  /** Shown instead of advice when there are too few people or shelves to compare. */
+  tooFew?: string
 }
 
 function Threshold({ stopS, onStopS }: Pick<Props, 'stopS' | 'onStopS'>) {
@@ -68,9 +70,9 @@ export function Panel(props: Props) {
   )
   if (step === 'advice') {
     if (!a.profiles) return (
-      <p className="finding">{lang === 'fr'
+      <p className="finding">{props.tooFew ?? (lang === 'fr'
         ? `Aucun conseil ici : ${people(a.people)}, c’est trop peu pour comparer des rayons. Le logiciel le dit au lieu de deviner. Le supermarché, lui, a assez de monde.`
-        : `No advice here: ${people(a.people)} is too few to compare shelves. The software says so instead of guessing. The supermarket has enough shoppers.`}</p>
+        : `No advice here: ${people(a.people)} is too few to compare shelves. The software says so instead of guessing. The supermarket has enough shoppers.`)}</p>
     )
     return (
       <>

@@ -11,10 +11,10 @@ const commands = [
 ]
 
 const copy = {
-  title: { en: 'Run it on your own video', fr: 'Analysez votre propre vidéo' },
+  title: { en: 'Use the full app', fr: 'Utilisez l’application complète' },
   lead: {
-    en: 'The demo above only shows clips that are already analysed, and it takes no uploads. For your own footage, install the app: the video stays on your computer.',
-    fr: 'La démo ci-dessus montre des extraits déjà analysés et n’accepte pas de vidéo. Pour la vôtre, installez l’application : la vidéo reste sur votre ordinateur.',
+    en: 'The live version above looks at 30 seconds. The app handles whole videos, sees distant people better, notices reaching arms and keeps your analyses. It runs on your computer too.',
+    fr: 'La version en direct ci-dessus se limite à 30 secondes. L’application traite des vidéos entières, voit mieux les personnes éloignées, repère les bras tendus et garde vos analyses. Elle aussi tourne sur votre ordinateur.',
   },
   choose: { en: 'Choose a video', fr: 'Choisissez une vidéo' },
   chooseText: {

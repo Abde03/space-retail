@@ -2,10 +2,11 @@ import { useLang } from '../lib/i18n'
 import './Header.css'
 
 const links = [
+  { href: '#live', text: { en: 'Try it live', fr: 'En direct' } },
   { href: '#how', text: { en: 'How it works', fr: 'Fonctionnement' } },
   { href: '#answers', text: { en: 'Results', fr: 'Résultats' } },
   { href: '#accuracy', text: { en: 'Accuracy', fr: 'Fiabilité' } },
-  { href: '#own-video', text: { en: 'Your video', fr: 'Votre vidéo' } },
+  { href: '#own-video', text: { en: 'Full app', fr: 'Application' } },
   { href: '#questions', text: { en: 'Questions', fr: 'Questions' } },
 ]
 

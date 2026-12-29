@@ -63,7 +63,7 @@ export const STEPS: { id: Step; tab: Text; title: Text; body: Text; next: Text }
       en: 'Drag the zone or its corners, or drag on empty floor to draw a new one. The figures below are recalculated as you move it.',
       fr: 'Déplacez la zone ou ses coins, ou glissez sur le sol vide pour en tracer une autre. Les chiffres ci-dessous sont recalculés aussitôt.',
     },
-    next: { en: 'Use it on your own video', fr: 'L’utiliser sur votre vidéo' },
+    next: { en: 'Try it live', fr: 'Essayer en direct' },
   },
 ]
 

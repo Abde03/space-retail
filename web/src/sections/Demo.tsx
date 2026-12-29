@@ -112,7 +112,7 @@ function Workspace({ clip, id, step, stopS, onStopS, onNext, current }: {
         <p>{t(current.body)}</p>
         <Panel step={step} analysis={analysis} inView={inView} stopS={stopS} onStopS={onStopS} onFocus={setFocus}
           mine={MINE} kind={kind} onKind={setKind} onReset={() => { setPolygon(START_ZONE[id]); setKind('shelf') }} />
-        {editing ? <a className="button next" href="#own-video">{t(current.next)}</a>
+        {editing ? <a className="button next" href="#live">{t(current.next)}</a>
           : <button type="button" className="button next" onClick={onNext}>{t(current.next)}</button>}
       </div>
     </>

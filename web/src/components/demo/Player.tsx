@@ -8,11 +8,18 @@ import { paint, type Scene } from './scene'
 const BINS = 90
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
-export function Player({ scene, onInView, children }: {
-  scene: Scene; onInView: (people: number) => void; children?: ReactNode
+/** A video that is not one of the site's clips. The scene's time 0 is at `start` seconds. */
+export type Media = { src: string; start: number }
+
+/** As wide as the page allows, but never taller than the window. */
+export const stageSize = (ratio: number) => ({ aspectRatio: ratio, maxWidth: `calc(80vh * ${ratio})` })
+
+export function Player({ scene, media, onInView, children }: {
+  scene: Scene; media?: Media; onInView: (people: number) => void; children?: ReactNode
 }) {
   const { t, num } = useLang()
   const { clip } = scene
+  const start = media?.start ?? 0
   const video = useRef<HTMLVideoElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const range = useRef<HTMLInputElement>(null)
@@ -28,7 +35,10 @@ export function Player({ scene, onInView, children }: {
     const v = video.current!
     let frame = 0
     const tick = () => {
-      const now = v.currentTime
+      // Only part of the video was analysed: go round inside that part.
+      if (media && !v.seeking && v.readyState > 0
+        && (v.currentTime < start - 0.1 || v.currentTime > start + clip.duration)) v.currentTime = start
+      const now = Math.max(0, v.currentTime - start)
       latest.current.onInView(paint(canvas.current!, latest.current.scene, now))
       range.current!.value = String(now)
       range.current!.setAttribute('aria-valuetext', clock(now))
@@ -45,7 +55,7 @@ export function Player({ scene, onInView, children }: {
     }, { threshold: 0.15 })
     seen.observe(canvas.current!)
     return () => { cancelAnimationFrame(frame); seen.disconnect() }
-  }, [clip])
+  }, [clip, media, start])
 
   const toggle = () => {
     const v = video.current!
@@ -54,15 +64,16 @@ export function Player({ scene, onInView, children }: {
     else v.pause()
   }
   const people = useMemo(() => occupancy(clip, BINS), [clip])
-  const most = Math.max(...people)
+  const most = Math.max(...people, 1e-6)
   const area = `M0 40${people.map((p, i) => `L${i} ${40 - (36 * p) / most}L${i + 1} ${40 - (36 * p) / most}`).join('')}L${BINS} 40Z`
 
   return (
     <div className="player">
-      <div className="stage" style={{ aspectRatio: `${clip.width} / ${clip.height}` }}>
-        <video ref={video} src={asset(`media/${clip.id}.mp4`)} poster={asset(`media/${clip.id}.jpg`)}
+      <div className="stage" style={media ? stageSize(clip.width / clip.height) : { aspectRatio: `${clip.width} / ${clip.height}` }}>
+        <video ref={video} src={media?.src ?? asset(`media/${clip.id}.mp4`)} poster={media ? undefined : asset(`media/${clip.id}.jpg`)}
           muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}
           onLoadedMetadata={(e) => { // skip an empty store at the beginning
+            if (media) { e.currentTarget.currentTime = start; return }
             const first = Math.min(...clip.tracks.map((x) => x.samples[0].t))
             if (first > 1) e.currentTarget.currentTime = first + 3
           }}
@@ -93,7 +104,7 @@ export function Player({ scene, onInView, children }: {
           }} />)}
           <input ref={range} type="range" min={0} max={clip.duration} step={0.1} defaultValue={0}
             aria-label={t({ en: 'Position in the video', fr: 'Position dans la vidéo' })}
-            onInput={(e) => { video.current!.currentTime = Number(e.currentTarget.value) }} />
+            onInput={(e) => { video.current!.currentTime = start + Number(e.currentTarget.value) }} />
         </div>
       </div>
       <p className="key small">

@@ -16,7 +16,7 @@
   .header nav a:hover, .header .lang button:hover { background: var(--surface-1); }
   .header .try:hover { background: var(--blue-hover); }
 }
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .header { padding-left: 20px; }
   .header nav { display: none; }
   .header .name { margin-right: 0; }

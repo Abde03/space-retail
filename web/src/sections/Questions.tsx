@@ -5,6 +5,13 @@ import './Questions.css'
 
 const questions: { q: Text; a: Text }[] = [
   {
+    q: { en: 'Is my video sent anywhere?', fr: 'Ma vidéo est-elle envoyée ?' },
+    a: {
+      en: 'No. “Try it live” downloads the software into your browser and works there. Your video is read from your disk, never uploaded, and forgotten when you close the page. The full app also works on your computer.',
+      fr: 'Non. « Essayez en direct » télécharge le logiciel dans votre navigateur et travaille sur place. Votre vidéo est lue sur votre disque, jamais envoyée, et oubliée quand vous fermez la page. L’application complète tourne aussi sur votre ordinateur.',
+    },
+  },
+  {
     q: { en: 'Does it know who people are?', fr: 'Reconnaît-elle les gens ?' },
     a: {
       en: 'No. There is no face recognition. The app gives each path a number and follows it by position and clothing colour, inside one video only. Two people in the same uniform can be confused.',

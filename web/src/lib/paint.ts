@@ -35,7 +35,7 @@ export function tracePath(ctx: CanvasRenderingContext2D, samples: Sample[], from
   }
 }
 
-export function traceZone(ctx: CanvasRenderingContext2D, polygon: Point[], clip: Clip) {
+export function traceZone(ctx: CanvasRenderingContext2D, polygon: Point[], clip: Pick<Clip, 'width' | 'height'>) {
   ctx.beginPath()
   polygon.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x * clip.width, y * clip.height))
   ctx.closePath()

@@ -4,10 +4,11 @@ import './Footer.css'
 
 const pages = [
   { href: '#demo', text: { en: 'Demo', fr: 'Démo' } },
+  { href: '#live', text: { en: 'Try it live', fr: 'En direct' } },
   { href: '#how', text: { en: 'How it works', fr: 'Fonctionnement' } },
   { href: '#answers', text: { en: 'Results', fr: 'Résultats' } },
   { href: '#accuracy', text: { en: 'Accuracy', fr: 'Fiabilité' } },
-  { href: '#own-video', text: { en: 'Your video', fr: 'Votre vidéo' } },
+  { href: '#own-video', text: { en: 'Full app', fr: 'Application' } },
   { href: '#questions', text: { en: 'Questions', fr: 'Questions' } },
 ]
 // Block heights, as a share of the band.
@@ -38,8 +39,8 @@ export function Footer() {
         <div>
           <h3>{t({ en: 'Built with', fr: 'Réalisé avec' })}</h3>
           <p>{t({
-            en: 'YOLO11 and ByteTrack to detect and follow people, pandas for the figures, Streamlit for the app. React, TypeScript and Vite for this site.',
-            fr: 'YOLO11 et ByteTrack pour détecter et suivre les personnes, pandas pour les chiffres, Streamlit pour l’application. React, TypeScript et Vite pour ce site.',
+            en: 'YOLO11 and ByteTrack to detect and follow people, pandas for the figures, Streamlit for the app. React, TypeScript and Vite for this site, ONNX Runtime for the live analysis.',
+            fr: 'YOLO11 et ByteTrack pour détecter et suivre les personnes, pandas pour les chiffres, Streamlit pour l’application. React, TypeScript et Vite pour ce site, ONNX Runtime pour l’analyse en direct.',
           })}</p>
         </div>
         <div className="credits">
