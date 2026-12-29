@@ -27,9 +27,9 @@ def test_traffic_and_stops_are_judged_against_the_store_medians():
     found = labels(store({
         "a": (90, 80, 10, 0), "b": (90, 20, 10, 0), "c": (50, 28, 10, 0),
         "d": (50, 28, 10, 0), "e": (20, 19, 10, 0), "f": (20, 2, 10, 0)}))
-    assert found == {"a": "Rayon moteur", "b": "Beaucoup de passage, peu d'arrêts",
-                     "c": "Dans la moyenne", "d": "Dans la moyenne",
-                     "e": "Peu visité, mais retient", "f": "Peu visité, peu d'arrêts"}
+    assert found == {"a": "Star shelf", "b": "Many pass, few stop",
+                     "c": "Average", "d": "Average",
+                     "e": "Few visitors, but they stop", "f": "Few visitors, few stops"}
 
 
 def test_every_combination_has_a_label():
@@ -57,13 +57,13 @@ def test_no_profile_without_enough_people_or_shelves(a):
 
 def test_stop_rate_is_not_judged_below_the_minimum_number_of_visitors():
     cold = profiles(store({"a": (60, 30, 5, 0), "b": (60, 30, 5, 0), "c": (4, 4, 5, 0)}))[2]
-    assert cold.label == "Peu visité" and "trop peu pour juger" in cold.evidence
+    assert cold.label == "Few visitors" and "too few to judge" in cold.evidence
 
 
 def test_hesitation_needs_trusted_actions():
     rows = {"a": (60, 40, 10, 32), "b": (60, 40, 10, 32), "c": (60, 40, 40, 5)}
-    assert labels(store(rows, trusted=True))["c"] == "On s'arrête, on hésite"
-    assert labels(store(rows, trusted=False))["c"] == "Dans la moyenne"
+    assert labels(store(rows, trusted=True))["c"] == "They stop, then hesitate"
+    assert labels(store(rows, trusted=False))["c"] == "Average"
 
 
 def test_profiles_never_contradict_recommendations():
@@ -71,10 +71,10 @@ def test_profiles_never_contradict_recommendations():
         a = Analysis(simulate_store(seed=seed))
         found = labels(a)
         for i in generate(a):
-            name = i.title.split(" : ")[0]
-            if "zone froide" in i.title:
-                assert found[name].startswith("Peu visité") or "hésite" in found[name]
-            elif "peu d'arrêts" in i.title:
-                assert "arrêt" in found[name]
-            elif "hésitent" in i.title:
-                assert "hésite" in found[name]
+            name = i.title.split(":")[0]
+            if "cold spot" in i.title:
+                assert found[name].startswith("Few visitors") or "hesitate" in found[name]
+            elif "few stop" in i.title:
+                assert "stop" in found[name]
+            elif "people hesitate" in i.title:
+                assert "hesitate" in found[name]

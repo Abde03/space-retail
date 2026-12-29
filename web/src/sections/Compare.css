@@ -1,0 +1,33 @@
+.compare .intro { padding: 0 var(--pad) 40px; display: grid; gap: 16px; }
+.compare .intro .lead { max-width: 60ch; }
+.compare .board > .tile { grid-column: span 6; }
+.compare .board > .verdict { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.compare .cases { display: grid; grid-template-columns: 1fr 1fr; background: var(--inverse-1); margin-bottom: 24px; }
+.compare .cases button { min-height: 48px; padding: 8px 16px; transition: background-color 180ms ease; }
+.compare .cases button[aria-pressed='true'] { background: #fff; color: var(--ink); }
+.compare .story { max-width: 48ch; min-height: 4.5em; }
+.compare .found { display: grid; gap: 24px; align-content: start; min-height: 168px; }
+.compare .found h3 { margin-bottom: 4px; }
+.compare .found p { color: var(--inverse-muted); }
+
+.compare table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.compare caption { text-align: left; padding-bottom: 16px; }
+.compare tbody th { width: 31%; font-weight: 400; text-align: left; line-height: 1.3; padding-right: 12px; }
+.compare tbody td { padding: 0; height: 48px; }
+.compare tbody td:last-child { width: 48px; text-align: right; color: var(--ink-muted); }
+.compare tr[data-clear='true'] th, .compare tr[data-clear='true'] td:last-child { font-weight: 600; color: var(--ink); }
+.compare .range { display: block; position: relative; height: 48px; }
+.compare .range::before { content: ''; position: absolute; inset: 0 auto 0 50%; width: 1px; background: #8c8c8c; }
+.compare .range i { position: absolute; top: 50%; background: #6f6f6f; }
+.compare .line { height: 3px; margin-top: -1.5px; }
+.compare .dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; }
+.compare tr[data-clear='true'] .range i { background: var(--blue); }
+.compare .note { padding: 16px var(--pad) 0; max-width: 100ch; color: var(--ink-muted); }
+@media (hover: hover) { .compare .cases button:not([aria-pressed='true']):hover { background: #393939; } }
+@media (max-width: 1056px) { .compare .board > .tile { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .compare .intro { padding-inline: 12px; padding-bottom: 28px; }
+  .compare .board > .verdict { grid-template-columns: minmax(0, 1fr); }
+  .compare .found { min-height: 0; }
+  .compare .note { padding-inline: 12px; }
+}

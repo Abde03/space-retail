@@ -63,13 +63,13 @@
    ]
   ],
   "profiles": [
-   "On passe sans s'arrêter",
-   "Très fréquenté",
-   "Dans la moyenne",
-   "Peu visité"
+   "People pass without stopping",
+   "Busy",
+   "Average",
+   "Few visitors"
   ],
   "insights": [
-   "Rayon 4 : zone froide"
+   "Rayon 4: cold spot"
   ]
  },
  "tableware": {

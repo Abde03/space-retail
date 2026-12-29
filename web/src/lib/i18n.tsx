@@ -13,14 +13,17 @@ type Value = {
 }
 const Context = createContext<Value | null>(null)
 
+const SAVED = 'chosen-lang'
+
+/** English, unless the link asks for French or the visitor picked it before. */
 function initial(): Lang {
   const asked = new URLSearchParams(location.search).get('lang')
   if (asked === 'en' || asked === 'fr') return asked
   try {
-    const saved = localStorage.getItem('lang')
+    const saved = localStorage.getItem(SAVED)
     if (saved === 'en' || saved === 'fr') return saved
   } catch { /* storage can be blocked */ }
-  return navigator.language.startsWith('fr') ? 'fr' : 'en'
+  return 'en'
 }
 
 export function LangProvider({ children }: { children: ReactNode }) {
@@ -30,10 +33,13 @@ export function LangProvider({ children }: { children: ReactNode }) {
     document.title = lang === 'fr'
       ? 'Space Retail : ce que font vos clients en rayon'
       : 'Space Retail: what shoppers do in your store'
-    try { localStorage.setItem('lang', lang) } catch { /* storage can be blocked */ }
   }, [lang])
   const value = useMemo<Value>(() => ({
-    lang, setLang,
+    lang,
+    setLang: (next) => {
+      setLang(next)
+      try { localStorage.setItem(SAVED, next) } catch { /* storage can be blocked */ }
+    },
     t: (text) => text[lang],
     num: (v, digits = 0) =>
       new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v),

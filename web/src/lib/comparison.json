@@ -1,0 +1,438 @@
+{
+ "changed": [
+  {
+   "name": {
+    "en": "Fruit and vegetables",
+    "fr": "Fruits et légumes"
+   },
+   "metric": "visits",
+   "before": [
+    72,
+    89
+   ],
+   "after": [
+    71,
+    89
+   ],
+   "low": -0.182,
+   "high": 0.16,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Fruit and vegetables",
+    "fr": "Fruits et légumes"
+   },
+   "metric": "stops",
+   "before": [
+    60,
+    72
+   ],
+   "after": [
+    56,
+    71
+   ],
+   "low": -0.231,
+   "high": 0.144,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Bakery",
+    "fr": "Boulangerie"
+   },
+   "metric": "visits",
+   "before": [
+    53,
+    89
+   ],
+   "after": [
+    50,
+    89
+   ],
+   "low": -0.243,
+   "high": 0.177,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Bakery",
+    "fr": "Boulangerie"
+   },
+   "metric": "stops",
+   "before": [
+    35,
+    53
+   ],
+   "after": [
+    40,
+    50
+   ],
+   "low": -0.111,
+   "high": 0.379,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Drinks",
+    "fr": "Boissons"
+   },
+   "metric": "visits",
+   "before": [
+    52,
+    89
+   ],
+   "after": [
+    51,
+    89
+   ],
+   "low": -0.221,
+   "high": 0.199,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Drinks",
+    "fr": "Boissons"
+   },
+   "metric": "stops",
+   "before": [
+    32,
+    52
+   ],
+   "after": [
+    37,
+    51
+   ],
+   "low": -0.154,
+   "high": 0.366,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Groceries",
+    "fr": "Épicerie"
+   },
+   "metric": "visits",
+   "before": [
+    62,
+    89
+   ],
+   "after": [
+    62,
+    89
+   ],
+   "low": -0.196,
+   "high": 0.196,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Groceries",
+    "fr": "Épicerie"
+   },
+   "metric": "stops",
+   "before": [
+    15,
+    62
+   ],
+   "after": [
+    38,
+    62
+   ],
+   "low": 0.126,
+   "high": 0.593,
+   "verdict": "up"
+  },
+  {
+   "name": {
+    "en": "Frozen food",
+    "fr": "Surgelés"
+   },
+   "metric": "visits",
+   "before": [
+    38,
+    89
+   ],
+   "after": [
+    35,
+    89
+   ],
+   "low": -0.242,
+   "high": 0.176,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Frozen food",
+    "fr": "Surgelés"
+   },
+   "metric": "stops",
+   "before": [
+    20,
+    38
+   ],
+   "after": [
+    20,
+    35
+   ],
+   "low": -0.282,
+   "high": 0.368,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Toiletries",
+    "fr": "Hygiène"
+   },
+   "metric": "visits",
+   "before": [
+    24,
+    89
+   ],
+   "after": [
+    47,
+    89
+   ],
+   "low": 0.052,
+   "high": 0.454,
+   "verdict": "up"
+  },
+  {
+   "name": {
+    "en": "Toiletries",
+    "fr": "Hygiène"
+   },
+   "metric": "stops",
+   "before": [
+    10,
+    24
+   ],
+   "after": [
+    25,
+    47
+   ],
+   "low": -0.237,
+   "high": 0.452,
+   "verdict": "unclear"
+  }
+ ],
+ "same": [
+  {
+   "name": {
+    "en": "Fruit and vegetables",
+    "fr": "Fruits et légumes"
+   },
+   "metric": "visits",
+   "before": [
+    72,
+    89
+   ],
+   "after": [
+    72,
+    90
+   ],
+   "low": -0.179,
+   "high": 0.161,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Fruit and vegetables",
+    "fr": "Fruits et légumes"
+   },
+   "metric": "stops",
+   "before": [
+    60,
+    72
+   ],
+   "after": [
+    56,
+    72
+   ],
+   "low": -0.243,
+   "high": 0.135,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Bakery",
+    "fr": "Boulangerie"
+   },
+   "metric": "visits",
+   "before": [
+    53,
+    89
+   ],
+   "after": [
+    48,
+    90
+   ],
+   "low": -0.271,
+   "high": 0.149,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Bakery",
+    "fr": "Boulangerie"
+   },
+   "metric": "stops",
+   "before": [
+    35,
+    53
+   ],
+   "after": [
+    34,
+    48
+   ],
+   "low": -0.216,
+   "high": 0.307,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Drinks",
+    "fr": "Boissons"
+   },
+   "metric": "visits",
+   "before": [
+    52,
+    89
+   ],
+   "after": [
+    61,
+    90
+   ],
+   "low": -0.112,
+   "high": 0.295,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Drinks",
+    "fr": "Boissons"
+   },
+   "metric": "stops",
+   "before": [
+    32,
+    52
+   ],
+   "after": [
+    47,
+    61
+   ],
+   "low": -0.094,
+   "high": 0.395,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Groceries",
+    "fr": "Épicerie"
+   },
+   "metric": "visits",
+   "before": [
+    62,
+    89
+   ],
+   "after": [
+    68,
+    90
+   ],
+   "low": -0.132,
+   "high": 0.247,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Groceries",
+    "fr": "Épicerie"
+   },
+   "metric": "stops",
+   "before": [
+    15,
+    62
+   ],
+   "after": [
+    22,
+    68
+   ],
+   "low": -0.145,
+   "high": 0.302,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Frozen food",
+    "fr": "Surgelés"
+   },
+   "metric": "visits",
+   "before": [
+    38,
+    89
+   ],
+   "after": [
+    33,
+    90
+   ],
+   "low": -0.266,
+   "high": 0.148,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Frozen food",
+    "fr": "Surgelés"
+   },
+   "metric": "stops",
+   "before": [
+    20,
+    38
+   ],
+   "after": [
+    20,
+    33
+   ],
+   "low": -0.253,
+   "high": 0.403,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Toiletries",
+    "fr": "Hygiène"
+   },
+   "metric": "visits",
+   "before": [
+    24,
+    89
+   ],
+   "after": [
+    22,
+    90
+   ],
+   "low": -0.211,
+   "high": 0.162,
+   "verdict": "unclear"
+  },
+  {
+   "name": {
+    "en": "Toiletries",
+    "fr": "Hygiène"
+   },
+   "metric": "stops",
+   "before": [
+    10,
+    24
+   ],
+   "after": [
+    11,
+    22
+   ],
+   "low": -0.326,
+   "high": 0.48,
+   "verdict": "unclear"
+  }
+ ]
+}

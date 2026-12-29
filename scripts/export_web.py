@@ -20,14 +20,18 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from space_retail.analytics import Analysis, drop_short_tracks  # noqa: E402
+from space_retail.compare import compare  # noqa: E402
 from space_retail.insights import generate, profiles  # noqa: E402
+from space_retail.lang import set_lang  # noqa: E402
 from space_retail.pipeline import blur_boxes, blur_head, probe  # noqa: E402
 from space_retail.session import Session, list_sessions  # noqa: E402
+from space_retail.simulate import simulate_store  # noqa: E402
 
 SAMPLES = ROOT / "data" / "samples"
 DATA = ROOT / "web" / "public" / "data"
 MEDIA = ROOT / "web" / "public" / "media"
 EXPECTED = ROOT / "web" / "src" / "lib" / "expected.json"
+COMPARISON = ROOT / "web" / "src" / "lib" / "comparison.json"
 
 # web id -> (session name, source video, blur heads, zone names)
 CLIPS = {
@@ -118,7 +122,24 @@ def export_video(clip: str, s: Session, source: Path, blur: bool) -> None:
                     str(MEDIA / f"{clip}.jpg")], check=True)
 
 
+def comparison() -> dict:
+    """The simulated store filmed twice: after a real change, and with nothing changed."""
+    def rows(changed: bool) -> list[dict]:
+        found = {}
+        for lang in ("en", "fr"):
+            set_lang(lang)
+            found[lang] = compare(Analysis(simulate_store()),
+                                  Analysis(simulate_store(seed=8, changed=changed)))
+        set_lang("en")
+        return [{"name": {"en": en.name, "fr": fr.name}, "metric": en.metric,
+                 "before": list(en.before), "after": list(en.after),
+                 "low": round(en.low, 3), "high": round(en.high, 3), "verdict": en.verdict}
+                for en, fr in zip(found["en"], found["fr"])]
+    return {"changed": rows(True), "same": rows(False)}
+
+
 def main() -> None:
+    COMPARISON.write_text(json.dumps(comparison(), ensure_ascii=False, indent=1), encoding="utf-8")
     expected = {}
     for clip, (name, source, blur, names) in CLIPS.items():
         s = find(name)

@@ -8,6 +8,8 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
+from .compare import DOWN, FEW, UP, Change
+from .lang import points, tr
 from .session import CHECKOUT, ENTRANCE, SHELF, STAFF, Zone
 
 INK, MUTED, GRID, SURFACE = "#191919", "#666666", "#e7e7e7", "#ffffff"
@@ -15,18 +17,23 @@ BLUE = "#257de0"
 RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 KIND_COLOR = {SHELF: "#257de0", ENTRANCE: "#f47230", CHECKOUT: "#00b894",
               STAFF: "#8e44ad"}
-KIND_LABEL = {SHELF: "Rayon", ENTRANCE: "Entrée", CHECKOUT: "Caisse", STAFF: "Personnel"}
+KINDS = {SHELF: ("Shelf", "Rayon"), ENTRANCE: ("Entrance", "Entrée"),
+         CHECKOUT: ("Checkout", "Caisse"), STAFF: ("Staff", "Personnel")}
 FONT = "Source Sans Pro, Segoe UI, sans-serif"
+
+
+def kind_label(kind: str) -> str:
+    return tr(*KINDS[kind])
 
 
 def _style(fig: go.Figure, height: int, simulated: bool = False) -> go.Figure:
     fig.update_layout(
         height=height, margin=dict(l=8, r=8, t=26 if simulated else 8, b=8),
         paper_bgcolor=SURFACE, plot_bgcolor=SURFACE, showlegend=False,
-        font=dict(family=FONT, size=14, color=INK), separators=", ",
+        font=dict(family=FONT, size=14, color=INK), separators=tr(".,", ", "),
         hoverlabel=dict(bgcolor=SURFACE, bordercolor=GRID, font=dict(color=INK, family=FONT)))
     if simulated:
-        fig.add_annotation(text="Données simulées", xref="paper", yref="paper", x=1, y=1,
+        fig.add_annotation(text=tr("Simulated data", "Données simulées"), xref="paper", yref="paper", x=1, y=1,
                            xanchor="right", yanchor="bottom", showarrow=False,
                            font=dict(size=12, color=MUTED))
     return fig
@@ -49,14 +56,47 @@ def bars(names, values, hover, unit: str = "", simulated: bool = False,
     return _style(fig, 34 + 42 * len(df), simulated)
 
 
+def changes(rows: list[Change], reach: float, simulated: bool = False) -> go.Figure:
+    """Difference per shelf with its plausible range. Blue once the range leaves out zero.
+
+    The axis goes from -reach to +reach points, so that two charts can share a scale.
+    """
+    names = [r.name for r in rows]
+    fig = go.Figure()
+    fig.add_vline(x=0, line=dict(color=INK, width=1), layer="below")
+    for r in rows:
+        if r.verdict == FEW:
+            fig.add_annotation(x=0, y=r.name, text=tr("too few people", "trop peu de clients"),
+                               showarrow=False, xanchor="left", xshift=8, font=dict(color=MUTED))
+            continue
+        color = BLUE if r.verdict in (UP, DOWN) else "#8c8c8c"
+        fig.add_scatter(x=[r.low * 100, r.high * 100], y=[r.name, r.name], mode="lines",
+                        line=dict(color=color, width=3), hoverinfo="skip")
+        fig.add_scatter(
+            x=[r.difference * 100], y=[r.name], mode="markers",
+            marker=dict(color=color, size=12),
+            hovertemplate=f"<b>{r.name}</b><br>{r.before[0]}/{r.before[1]} → {r.after[0]}/{r.after[1]}"
+                          "<extra></extra>")
+        fig.add_annotation(x=r.difference * 100, y=r.name, text=points(r.difference), showarrow=False,
+                           yshift=17, borderpad=1, bgcolor=SURFACE, font=dict(color=INK))
+    fig.update_xaxes(range=[-reach, reach], gridcolor=GRID, zeroline=False, fixedrange=True, nticks=7,
+                     automargin=True, tickfont=dict(color=MUTED),
+                     title=dict(text=tr("Difference, in points", "Différence, en points"),
+                                font=dict(color=MUTED)))
+    fig.update_yaxes(type="category", categoryorder="array", categoryarray=names[::-1],
+                     range=[-0.6, len(names) - 0.4], showgrid=False, fixedrange=True, ticks="",
+                     automargin=True, ticksuffix="  ")
+    return _style(fig, 80 + 52 * len(names), simulated)
+
+
 def occupancy(df: pd.DataFrame, simulated: bool = False) -> go.Figure:
     minutes = df.t.iloc[-1] >= 180 if len(df) else False
     x, unit = (df.t / 60, "min") if minutes else (df.t, "s")
     fig = go.Figure(go.Scatter(
         x=x, y=df.people, mode="lines", line=dict(color=BLUE, width=2),
         fill="tozeroy", fillcolor="rgba(37,125,224,0.10)",
-        hovertemplate=f"%{{x:.0f}} {unit}<br>%{{y:.1f}} personnes<extra></extra>"))
-    fig.update_xaxes(title=dict(text=f"Temps ({unit})", font=dict(color=MUTED)),
+        hovertemplate=f"%{{x:.0f}} {unit}<br>%{{y:.1f}} {tr('people', 'personnes')}<extra></extra>"))
+    fig.update_xaxes(title=dict(text=f"{tr('Time', 'Temps')} ({unit})", font=dict(color=MUTED)),
                      showgrid=False, linecolor=GRID, tickfont=dict(color=MUTED), fixedrange=True,
                      automargin=True)
     fig.update_yaxes(gridcolor=GRID, zeroline=False, rangemode="tozero",
@@ -92,10 +132,10 @@ def _floor(image: np.ndarray, zones: list[Zone], height: int, wash: float,
 
 
 def heatmap(image: np.ndarray, heat: np.ndarray, zones: list[Zone],
-            simulated: bool = False) -> go.Figure:
+            simulated: bool = False, height: int = 520) -> go.Figure:
     h, w = image.shape[:2]
     rows, cols = heat.shape
-    fig = _floor(image, zones, 520, wash=0.45)
+    fig = _floor(image, zones, height, wash=0.45)
     scale = [[0, "rgba(204,227,253,0)"], [0.04, "rgba(204,227,253,0.45)"]]
     for k, hexa in enumerate(RAMP[1:], start=1):
         r, g, b = (int(hexa[i:i + 2], 16) for i in (1, 3, 5))
@@ -104,11 +144,12 @@ def heatmap(image: np.ndarray, heat: np.ndarray, zones: list[Zone],
     fig.add_heatmap(
         z=np.sqrt(heat), customdata=heat * 100, x=(np.arange(cols) + .5) * w / cols,
         y=(np.arange(rows) + .5) * h / rows, colorscale=scale, zmin=0, zmax=1,
-        hovertemplate="%{customdata:.0f} % du point le plus fréquenté<extra></extra>",
-        colorbar=dict(title=dict(text="Présence", font=dict(color=MUTED)), thickness=10, len=0.6,
-                      tickvals=[0, 1], ticktext=["Faible", "Forte"], outlinewidth=0,
+        hovertemplate=tr("%{customdata:.0f}% of the busiest spot",
+                         "%{customdata:.0f} % du point le plus fréquenté") + "<extra></extra>",
+        colorbar=dict(title=dict(text=tr("Time spent", "Présence"), font=dict(color=MUTED)), thickness=10, len=0.6,
+                      tickvals=[0, 1], ticktext=[tr("Little", "Faible"), tr("A lot", "Forte")], outlinewidth=0,
                       tickfont=dict(color=MUTED)))
-    return _style(fig, 520, simulated)
+    return _style(fig, height, simulated)
 
 
 def transitions(matrix: pd.DataFrame, names: dict[str, str], simulated: bool = False) -> go.Figure:
@@ -120,7 +161,7 @@ def transitions(matrix: pd.DataFrame, names: dict[str, str], simulated: bool = F
         z=z, x=labels, y=labels, zmin=0, zmax=peak, xgap=2, ygap=2, showscale=False,
         colorscale=[[0, "#f5f6f8"], [1e-6, RAMP[0]]] +
                    [[k / (len(RAMP) - 1), c] for k, c in enumerate(RAMP) if k],
-        hovertemplate="%{y} → %{x}<br>%{z} trajectoires<extra></extra>"))
+        hovertemplate="%{y} → %{x}<br>%{z} " + tr("paths", "trajectoires") + "<extra></extra>"))
     for i, row in enumerate(text):
         for j, t in enumerate(row):
             if t:

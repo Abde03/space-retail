@@ -4,6 +4,7 @@ import { Demo } from './sections/Demo'
 import { Live } from './sections/Live'
 import { HowItWorks } from './sections/HowItWorks'
 import { Answers } from './sections/Answers'
+import { Compare } from './sections/Compare'
 import { Accuracy } from './sections/Accuracy'
 import { OwnVideo } from './sections/OwnVideo'
 import { Questions } from './sections/Questions'
@@ -11,7 +12,7 @@ import { Footer } from './sections/Footer'
 import { useLang } from './lib/i18n'
 import { useReveal } from './lib/reveal'
 
-const sections = { Hero, Demo, Live, HowItWorks, Answers, Accuracy, OwnVideo, Questions }
+const sections = { Hero, Demo, Live, HowItWorks, Answers, Compare, Accuracy, OwnVideo, Questions }
 // During development, ?only=Demo,Hero shows just those sections.
 const only = import.meta.env.DEV ? new URLSearchParams(location.search).get('only')?.split(',') : undefined
 

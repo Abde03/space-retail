@@ -9,21 +9,25 @@ import numpy as np
 import pandas as pd
 
 from .analytics import INSPECT, RETURN, TAKE
+from .lang import tr
 from .session import (ACTION_COLUMNS, CHECKOUT, ENTRANCE, SHELF, TRACK_COLUMNS,
                       Session, Zone)
 
 W, H, DT = 1280, 720, 0.25
 CORRIDOR_Y = 370
 
-# id, name, floor area in front of the shelf, appeal, stop chance, stop seconds, interaction chance
+# id, (English, French), floor area in front of the shelf, appeal, stop chance, stop seconds, interaction chance
 SHELVES = [
-    ("fruits", "Fruits et légumes", (120, 190, 440, 320), 0.80, 0.80, 22, 0.80),
-    ("bakery", "Boulangerie", (480, 190, 800, 320), 0.62, 0.75, 13, 0.85),
-    ("drinks", "Boissons", (840, 190, 1110, 320), 0.55, 0.62, 14, 0.70),
-    ("grocery", "Épicerie", (120, 420, 440, 550), 0.68, 0.30, 11, 0.60),
-    ("frozen", "Surgelés", (480, 420, 800, 550), 0.42, 0.65, 27, 0.32),
-    ("hygiene", "Hygiène", (840, 420, 1110, 550), 0.17, 0.60, 15, 0.55),
+    ("fruits", ("Fruit and vegetables", "Fruits et légumes"), (120, 190, 440, 320), 0.80, 0.80, 22, 0.80),
+    ("bakery", ("Bakery", "Boulangerie"), (480, 190, 800, 320), 0.62, 0.75, 13, 0.85),
+    ("drinks", ("Drinks", "Boissons"), (840, 190, 1110, 320), 0.55, 0.62, 14, 0.70),
+    ("grocery", ("Groceries", "Épicerie"), (120, 420, 440, 550), 0.68, 0.30, 11, 0.60),
+    ("frozen", ("Frozen food", "Surgelés"), (480, 420, 800, 550), 0.42, 0.65, 27, 0.32),
+    ("hygiene", ("Toiletries", "Hygiène"), (840, 420, 1110, 550), 0.17, 0.60, 15, 0.55),
 ]
+# The same store after two invented changes, to show the comparison: a sign towards the
+# toiletries (more people go there) and an end-of-aisle display for the groceries (more stop).
+CHANGED = {"hygiene": {3: 0.50}, "grocery": {4: 0.62}}
 
 
 def _rect(x1, y1, x2, y2):
@@ -45,12 +49,15 @@ def _background() -> np.ndarray:
     return img
 
 
-def simulate_store(shoppers: int = 90, minutes: float = 40, seed: int = 7) -> Session:
+def simulate_store(shoppers: int = 90, minutes: float = 40, seed: int = 7,
+                   changed: bool = False) -> Session:
+    shelves = [tuple(CHANGED.get(s[0], {}).get(i, v) for i, v in enumerate(s)) if changed else s
+               for s in SHELVES]
     rng = np.random.default_rng(seed)
     duration = minutes * 60
-    zones = [Zone(i, n, SHELF, _rect(*box)) for i, n, box, *_ in SHELVES]
-    zones.append(Zone("entrance", "Entrée", ENTRANCE, _rect(0, 290, 90, 450)))
-    zones.append(Zone("checkout", "Caisse", CHECKOUT, _rect(1125, 230, 1190, 510)))
+    zones = [Zone(i, tr(*n), SHELF, _rect(*box)) for i, n, box, *_ in SHELVES]
+    zones.append(Zone("entrance", tr("Entrance", "Entrée"), ENTRANCE, _rect(0, 290, 90, 450)))
+    zones.append(Zone("checkout", tr("Checkout", "Caisse"), CHECKOUT, _rect(1125, 230, 1190, 510)))
 
     # Arrivals bunch up around two thirds of the way through.
     rush = rng.normal(0.62, 0.12, shoppers // 2)
@@ -68,7 +75,7 @@ def simulate_store(shoppers: int = 90, minutes: float = 40, seed: int = 7) -> Se
             points.extend((x0 + (x - x0) * k / n, y0 + (y - y0) * k / n)
                           for k in range(1, n + 1))
 
-        chosen = [s for s in SHELVES if rng.random() < s[3]]
+        chosen = [s for s in shelves if rng.random() < s[3]]
         chosen.sort(key=lambda s: s[2][0] + rng.normal(0, 130))
         interacted = False
         for zid, _, (x1, y1, x2, y2), _, p_stop, seconds, p_act in chosen:
@@ -113,7 +120,8 @@ def simulate_store(shoppers: int = 90, minutes: float = 40, seed: int = 7) -> Se
 
     acts = pd.DataFrame(actions, columns=ACTION_COLUMNS)
     return Session(
-        name="Magasin simulé", width=W, height=H, duration=duration, sample_dt=DT,
+        name=tr("Simulated store, after a change", "Magasin simulé, après un changement")
+        if changed else tr("Simulated store", "Magasin simulé"), width=W, height=H, duration=duration, sample_dt=DT,
         zones=zones, tracks=pd.DataFrame(tracks, columns=TRACK_COLUMNS),
         actions=acts[acts.t_end < duration].reset_index(drop=True),
         background=_background(), simulated=True, actions_analysed=True, actions_trusted=True)

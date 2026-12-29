@@ -15,6 +15,7 @@ import pandas as pd
 from . import actions as videomae
 from . import reach
 from .analytics import drop_short_tracks, locate, zone_visits
+from .lang import tr
 from .session import ACTION_COLUMNS, SESSIONS_DIR, SHELF, TRACK_COLUMNS, Session, Zone
 from .stitch import stitch
 
@@ -44,7 +45,8 @@ def probe(video: Path) -> VideoInfo:
     try:
         ok, frame = cap.read()
         if not ok:
-            raise ValueError("Vidéo illisible : format non pris en charge ou fichier vide.")
+            raise ValueError(tr("This video cannot be read: unsupported format or empty file.",
+                                "Vidéo illisible : format non pris en charge ou fichier vide."))
         fps = cap.get(cv2.CAP_PROP_FPS)
         fps = fps if 1 <= fps <= 240 else 25.0
         frames = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
@@ -160,7 +162,8 @@ def track_people(video: Path, info: VideoInfo, target_fps: float = 8,
                                   verbose=False)[0].boxes
             rows += [(f, f / info.fps, *p)
                      for p in tracker.track(frame, boxes.data.cpu().numpy())]
-            progress(min(1.0, read / limit), "Détection et suivi des clients")
+            progress(min(1.0, read / limit), tr("Finding and following people",
+                                                "Détection et suivi des clients"))
     finally:
         cap.release()
     tracks = pd.DataFrame(rows, columns=TRACK_COLUMNS)
@@ -202,8 +205,9 @@ def find_actions(video: Path, info: VideoInfo, tracks: pd.DataFrame, zones: list
     stops = visits[(visits.dwell >= MIN_ACTION_STOP_S) & visits.zone_id.isin(shelves)]
     if stops.empty:
         return pd.DataFrame(columns=ACTION_COLUMNS)
-    progress(0, "Recherche des gestes")
-    report = lambda p: progress(p, "Recherche des gestes")
+    doing = tr("Looking for gestures", "Recherche des gestes")
+    progress(0, doing)
+    report = lambda p: progress(p, doing)
     if method == REACH:
         return reach.recognise(video, located, stops, dt, recogniser or reach.PoseReader(), report)
     return videomae.recognise(video, tracks, stops, info.fps, info.width, info.height,
@@ -230,16 +234,17 @@ def analyse(video: Path, zones: list[Zone], name: str, *, method: str | None = R
         if method:
             actions = find_actions(video, info, tracks, zones, dt, method, recogniser,
                                    lambda p, m: progress(share + p * (0.9 - share), m))
-        progress(0.9, "Création de la vidéo annotée")
+        progress(0.9, tr("Making the annotated video", "Création de la vidéo annotée"))
         render(video, info, tracks, actions, zones, path / "annotated.mp4", dt, duration)
         session = Session(
             name=name, width=info.width, height=info.height, duration=duration, sample_dt=dt,
             zones=zones, tracks=tracks, actions=actions, background=background(video),
             actions_analysed=method is not None,
-            extra={"method": method, "processing_s": round(time.perf_counter() - started, 1)})
+            extra={"method": method, "imgsz": imgsz,
+                   "processing_s": round(time.perf_counter() - started, 1)})
         session.save(path)
     except BaseException:
         shutil.rmtree(path, ignore_errors=True)
         raise
-    progress(1.0, "Terminé")
+    progress(1.0, tr("Done", "Terminé"))
     return session

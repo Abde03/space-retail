@@ -11,6 +11,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from .lang import tr
+
 WEIGHTS = Path(__file__).resolve().parent.parent / "models" / "shelf-seg.pt"
 SOURCE = "https://huggingface.co/cheesecz/shelf-segmentation"
 # A .pt file can run code when it is loaded. This exact file was checked: it only
@@ -29,7 +31,8 @@ def available() -> bool:
 
 def load_model():
     if hashlib.sha256(WEIGHTS.read_bytes()).hexdigest() != SHA256:
-        raise ValueError(f"{WEIGHTS.name} n'est pas le fichier vérifié. Source : {SOURCE}")
+        raise ValueError(tr(f"{WEIGHTS.name} is not the verified file. Source: {SOURCE}",
+                            f"{WEIGHTS.name} n'est pas le fichier vérifié. Source : {SOURCE}"))
     from ultralytics import YOLO
     return YOLO(str(WEIGHTS), task="segment")
 

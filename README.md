@@ -1,13 +1,13 @@
 <div align="center">
 
-<a href="https://retail.abde.live"><img src="docs/images/banniere.png" alt="Space Retail : ce que font vos clients devant vos rayons. retail.abde.live" width="100%"></a>
+<a href="https://retail.abde.live/"><img src="docs/images/banner.png" alt="Space Retail: what shoppers do in front of your shelves. retail.abde.live" width="100%"></a>
 
 <br>
 
-[![Site en ligne](https://img.shields.io/badge/Site-retail.abde.live-0f62fe?style=flat-square)](https://retail.abde.live)
-[![Essayer en direct](https://img.shields.io/badge/Essayer-en_direct-0f62fe?style=flat-square)](https://retail.abde.live/#live)
+[![Website](https://img.shields.io/badge/Website-retail.abde.live-0f62fe?style=flat-square)](https://retail.abde.live/)
+[![Try it live](https://img.shields.io/badge/Try_it-live-0f62fe?style=flat-square)](https://retail.abde.live/#live)
 [![Tests](https://github.com/Abde03/space-retail/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Abde03/space-retail/actions/workflows/tests.yml)
-[![Licence AGPL-3.0](https://img.shields.io/badge/Licence-AGPL--3.0-161616?style=flat-square)](LICENSE)
+[![License AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-161616?style=flat-square)](LICENSE)
 
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-393939?style=flat-square&logo=python&logoColor=white)
 ![YOLO11](https://img.shields.io/badge/YOLO11-ByteTrack-393939?style=flat-square)
@@ -16,60 +16,60 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-393939?style=flat-square&logo=typescript&logoColor=white)
 ![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-Web-393939?style=flat-square&logo=onnx&logoColor=white)
 
-**[Voir la démo](https://retail.abde.live/#demo)** · **[Essayer avec une vidéo](https://retail.abde.live/#live)** · **[Installer](#installation)** · **[Mesures et limites](docs/mesures.md)**
+**[See the demo](https://retail.abde.live/#demo)** · **[Try it with a video](https://retail.abde.live/#live)** · **[Install](#installation)** · **[Accuracy and limits](#accuracy-and-limits)**
 
-**Français** · [English](README.en.md)
+**English** · [Français](README.fr.md)
 
 </div>
 
-## Ce que l'outil montre
+## What it shows
 
-Une caméra fixe suffit. L'outil suit chaque personne, compte les visites et les arrêts devant chaque rayon, puis signale ceux qui s'écartent des autres.
+One fixed camera is enough. The tool follows each person, counts visits and stops in front of each shelf, then points out the shelves that differ from the others.
 
 <div align="center">
-<img src="docs/images/parcours.gif" alt="Les parcours des clients se dessinent en bleu sur la vidéo du magasin" width="100%">
-<br><sub>Les 12 dernières secondes de marche de chaque personne. Magasin en images de synthèse, NVIDIA.</sub>
+<img src="docs/images/parcours.gif" alt="Shoppers' paths drawn in blue on the store video" width="100%">
+<br><sub>Each person's last 12 seconds of walking. Computer-generated store by NVIDIA.</sub>
 </div>
 
 <br>
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/rayons.jpg" alt="Quatre zones au sol, une devant chaque rayon"></td>
-<td width="50%"><img src="docs/images/chaleur.jpg" alt="Carte de chaleur bleue posée sur l'image du magasin"></td>
+<td width="50%"><img src="docs/images/shelves.jpg" alt="Four floor zones, one in front of each shelf"></td>
+<td width="50%"><img src="docs/images/chaleur.jpg" alt="Blue heatmap over the picture of the store"></td>
 </tr>
 <tr>
-<td valign="top"><b>Rayons</b><br>Les visites et les arrêts d'au moins 3 s devant chaque rayon.</td>
-<td valign="top"><b>Chaleur</b><br>Là où les clients passent le plus de temps.</td>
+<td valign="top"><b>Shelves</b><br>Visits, and stops of at least 3 s, in front of each shelf.</td>
+<td valign="top"><b>Heatmap</b><br>Where shoppers spend the most time.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/votre-zone.jpg" alt="Une zone bleue avec quatre poignées, tracée par le visiteur"></td>
-<td width="50%"><img src="web/public/media/app-dashboard.jpg" alt="Tableau de bord Streamlit avec trajectoires, taux d'arrêt et carte de chaleur"></td>
+<td width="50%"><img src="docs/images/your-zone.jpg" alt="A blue zone with four handles, drawn by the visitor"></td>
+<td width="50%"><img src="web/public/media/app-dashboard.jpg" alt="Streamlit dashboard with paths, stop rate and heatmap"></td>
 </tr>
 <tr>
-<td valign="top"><b>Votre zone</b><br>Tracez une zone sur l'image : les chiffres sont recalculés aussitôt.</td>
-<td valign="top"><b>Application complète</b><br>Le tableau de bord Streamlit, pour analyser des vidéos entières.</td>
+<td valign="top"><b>Your zone</b><br>Draw a zone on the picture: the figures update at once.</td>
+<td valign="top"><b>Full app</b><br>The Streamlit dashboard, for whole videos, in English or French.</td>
 </tr>
 </table>
 
-## Essayer sans rien installer
+## Try it without installing anything
 
-Sur **[retail.abde.live](https://retail.abde.live)**, en français ou en anglais :
+On **[retail.abde.live](https://retail.abde.live/)**, in English or French:
 
-- **La démo** présente les résultats de deux vidéos publiques déjà analysées.
-- **L'essai en direct** analyse un extrait ou les 30 premières secondes de votre vidéo. L'outil propose les rayons ; vous acceptez, corrigez ou refusez chacun.
-- **Votre vidéo reste sur votre ordinateur.** Tout le calcul se fait dans le navigateur.
+- **The demo** shows the results of two public videos, already analysed.
+- **The live version** analyses a sample or the first 30 seconds of your own video. The tool proposes the shelves; you accept, correct or refuse each one.
+- **Your video stays on your computer.** Everything is computed in the browser.
 
 <div align="center">
-<a href="https://retail.abde.live/#demo"><img src="docs/images/demo.png" alt="Vue Conseils de la démo : le rayon 4 est signalé comme zone froide" width="100%"></a>
+<a href="https://retail.abde.live/#demo"><img src="docs/images/demo-en.png" alt="Advice view of the demo: shelf 4 is named as a cold spot" width="100%"></a>
 </div>
 
 > [!NOTE]
-> L'essai en direct demande un ordinateur. Sur téléphone, le site renvoie à la démo.
+> The live version needs a computer. On a phone, the site sends visitors to the demo.
 
 ## Installation
 
-Python 3.11, sans carte graphique. Prévoir environ 2 Go pour les paquets et 350 Mo pour les modèles, téléchargés à la première analyse.
+Python 3.11, no graphics card needed. Allow about 2 GB for the packages and 350 MB for the models, downloaded at the first analysis. The commands are for Windows PowerShell.
 
 ```powershell
 git clone https://github.com/Abde03/space-retail.git
@@ -91,75 +91,79 @@ py -3.11 -m venv $HOME\.venvs\space-retail
 & $HOME\.venvs\space-retail\Scripts\python.exe -m streamlit run app.py
 ```
 
-Le tableau de bord s'ouvre sur un **magasin simulé** : on peut tout découvrir sans vidéo ni modèle. Ces données sont inventées et signalées comme telles.
+The dashboard opens on a **simulated store**, so you can explore everything without a video or a model. That data is invented, and labelled as such. The app opens in English; French is at the top of the sidebar.
 
 <details>
-<summary><b>Activer la proposition automatique des rayons</b> (en option)</summary>
+<summary><b>Turn on automatic shelf proposals</b> (optional)</summary>
 
 <br>
 
-Télécharger `best.pt` (20,5 Mo) depuis [cheesecz/shelf-segmentation](https://huggingface.co/cheesecz/shelf-segmentation) et l'enregistrer sous `models/shelf-seg.pt`. Un fichier `.pt` peut contenir du code : l'application vérifie son empreinte et refuse tout autre fichier.
+Download `best.pt` (20.5 MB) from [cheesecz/shelf-segmentation](https://huggingface.co/cheesecz/shelf-segmentation) and save it as `models/shelf-seg.pt`. A `.pt` file can contain code: the app checks its fingerprint and refuses any other file.
 
 </details>
 
 <details>
-<summary><b>Pourquoi l'environnement est-il hors du projet ?</b></summary>
+<summary><b>Why is the environment outside the project?</b></summary>
 
 <br>
 
-PyTorch dépasse la longueur de chemin maximale de Windows dans un dossier profond.
+In a deep folder, PyTorch goes over the maximum path length on Windows.
 
 </details>
 
-## Utilisation
+## How to use it
 
-1. Ouvrir **Nouvelle analyse** et choisir une vidéo.
-2. **Vérifier les rayons trouvés, un par un** : accepter, refuser, renommer, changer le type, régler la largeur ou tracer une meilleure zone. L'analyse ne démarre pas tant qu'une section attend une réponse. On peut ensuite ajouter ses propres zones, sur le **sol devant le rayon**.
-3. En option, ajouter une zone **Personnel**, par exemple derrière la caisse, pour ne pas compter les employés comme des clients.
-4. Lancer l'analyse. Le résultat est enregistré dans `data/sessions` et s'ouvre dans le tableau de bord.
+1. Open **New analysis** and choose a video.
+2. **Check the shelves it found, one by one**: accept, refuse, rename, change the type, adjust the width or draw a better zone. The analysis does not start while a section is waiting for an answer. You can then add your own zones, on the **floor in front of the shelf**.
+3. Optionally, add a **Staff** zone, for example behind the checkout, so that employees are not counted as shoppers.
+4. Start the analysis. The result is saved in `data/sessions` and opens in the dashboard.
+5. Changed something in the shop? Film again with the same camera, reuse the same zones, and open **Before and after**. For each shelf, it says whether visits and stops really changed, or whether the difference is too small to be sure.
 
-## Fonctionnement
+## How it works
 
-**Vidéo** → **rayons proposés** → **votre accord** → **détection** → **suivi** → **visites et arrêts** → **conseils**
+**Video** → **proposed shelves** → **your approval** → **detection** → **tracking** → **visits and stops** → **advice**
 
-| Étape | Technologie | Fichier |
+| Step | Technology | File |
 |---|---|---|
-| Proposition des zones, en option | YOLO11s-seg entraîné sur des rayons | `space_retail/shelves.py` |
-| Détection des personnes | YOLO11n | `space_retail/pipeline.py` |
-| Suivi | ByteTrack, complété par la couleur des vêtements | `space_retail/tracking.py` |
-| Recollage des trajectoires coupées | Couleur des vêtements, position, délai | `space_retail/stitch.py` |
-| Bras tendus et clients penchés vers le bas, pendant les arrêts | YOLO11n-pose | `space_retail/reach.py` |
-| Actions détaillées, en option | VideoMAE (Something-Something V2) | `space_retail/actions.py` |
-| Visites, arrêts, parcours, entonnoir | pandas | `space_retail/analytics.py` |
-| Profil de chaque rayon et recommandations | Règles explicites et chiffrées | `space_retail/insights.py` |
+| Zone proposals, optional | YOLO11s-seg trained on shelves | `space_retail/shelves.py` |
+| Person detection | YOLO11n | `space_retail/pipeline.py` |
+| Tracking | ByteTrack, plus clothing colour | `space_retail/tracking.py` |
+| Joining broken paths | Clothing colour, position, time gap | `space_retail/stitch.py` |
+| Reaching arms and shoppers bending down, during stops | YOLO11n-pose | `space_retail/reach.py` |
+| Detailed actions, optional | VideoMAE (Something-Something V2) | `space_retail/actions.py` |
+| Visits, stops, paths, funnel | pandas | `space_retail/analytics.py` |
+| Profile of each shelf and advice | Explicit rules, backed by figures | `space_retail/insights.py` |
+| Before and after | Difference between two shares, with a margin of error | `space_retail/compare.py` |
 | Interface | Streamlit, Plotly | `app.py`, `space_retail/charts.py` |
 
-Un **arrêt** est une présence d'au moins 3 s dans un rayon (réglable). Chaque étape de l'entonnoir est un sous-ensemble de la précédente. Une trajectoire qui passe au moins la moitié de son temps dans une zone **Personnel** est exclue de tous les chiffres.
+A **stop** is a presence of at least 3 s at a shelf (adjustable). Each step of the funnel is a subset of the one before. A path that spends at least half its time in a **staff** zone is left out of every figure.
 
-## Précision et limites
+## Accuracy and limits
 
-Mesurée une seule fois sur 3 minutes d'un supermarché de synthèse dont les positions exactes sont connues, en 960 pixels :
+Measured once on 3 minutes of a computer-generated supermarket whose exact positions are known, at 960 pixels:
 
-| | Vérité | Suivi simple (ByteTrack) | Space Retail |
+| | Truth | Simple tracking (ByteTrack) | Space Retail |
 |---|:---:|:---:|:---:|
-| Trajectoires | 32 | 82 | **42** |
-| S'arrêtent à un rayon | 81 % | 43 % | **57 %** |
-| Fidélité des identités (IDF1) | 100 % | 37 % | **63 %** |
-| Profils de rayon identiques | – | 1 sur 4 | **3 sur 4** |
+| Paths | 32 | 82 | **42** |
+| Stop at a shelf | 81% | 43% | **57%** |
+| Identity accuracy (IDF1) | 100% | 37% | **63%** |
+| Matching shelf profiles | – | 1 of 4 | **3 of 4** |
+
+The comparison was checked on simulated stores: with nothing changed, 3 of 59 comparisons raised a false alarm. With two real changes and about 90 shoppers each time, it found them in 26 and 21 of 30 tries.
 
 > [!IMPORTANT]
-> Les totaux sont des **trajectoires, pas des clients uniques** : une personne perdue de vue peut être comptée deux fois. Les rayons proposés sont à vérifier, et les conseils sont des pistes, pas des causes prouvées.
+> Totals are **paths, not unique shoppers**: someone lost from view can be counted twice. Proposed shelves must be checked, and the advice gives leads, not proven causes.
 
-Toutes les mesures, la méthode et les limites détaillées sont dans **[docs/mesures.md](docs/mesures.md)**.
+Every measurement, the method and the detailed limits are in [docs/mesures.md](docs/mesures.md) (in French).
 
-## Développement
+## Development
 
 <details>
-<summary><b>Site web</b></summary>
+<summary><b>Website</b></summary>
 
 <br>
 
-Le dossier `web/` contient le site (Vite, React, TypeScript). Aucun serveur Python n'est nécessaire.
+The `web/` folder holds the site (Vite, React, TypeScript). It needs no Python server.
 
 ```powershell
 npm --prefix web install
@@ -169,12 +173,12 @@ npm --prefix web install
 npm --prefix web run dev
 ```
 
-- **Coordonnées affichées :** `web/src/config.ts`. Un champ vide reste masqué.
-- **Publier sur Vercel :** importer ce dépôt et garder les réglages proposés, `vercel.json` s'occupe du reste. Ailleurs, `npm --prefix web run build` crée `web/dist`, à déposer chez n'importe quel hébergeur de fichiers.
-- **Mettre à jour la démo :** `scripts/export_web.py` relit les analyses de `data/sessions`. Ne jamais y ajouter une vidéo de vrais clients : les personnes non détectées ne sont pas floutées.
-- **Modèles de l'analyse en direct :** `scripts/export_models.py` convertit les deux modèles dans `web/public/models` (demande `pip install onnx`).
-- **Même suivi :** `web/src/live` reprend `tracking.py`, `stitch.py` et `shelves.py`. Après un changement, relancer `scripts/export_live_test.py` et `scripts/export_live_shelves.py`, puis les tests : le navigateur doit suivre les mêmes personnes que Python à partir des mêmes détections. Il analyse en 640 pixels quand l'ordinateur est trop lent pour 960, et voit alors moins bien les personnes éloignées.
-- **Mêmes calculs :** `npm --prefix web test` vérifie que la version du navigateur donne les chiffres de `analytics.py` sur les deux extraits.
+- **Contact details shown:** `web/src/config.ts`. An empty field stays hidden.
+- **Publish on Vercel:** import this repository and keep the proposed settings; `vercel.json` does the rest. Elsewhere, `npm --prefix web run build` creates `web/dist`, which any static file host can serve.
+- **Update the demo:** `scripts/export_web.py` reads the analyses in `data/sessions`. Never add a video of real shoppers: people the detector misses are not blurred.
+- **Models for the live version:** `scripts/export_models.py` converts both models into `web/public/models` (needs `pip install onnx`).
+- **Same tracking:** `web/src/live` mirrors `tracking.py`, `stitch.py` and `shelves.py`. After a change, run `scripts/export_live_test.py` and `scripts/export_live_shelves.py`, then the tests: from the same detections, the browser must follow the same people as Python. It analyses at 640 pixels when the computer is too slow for 960, and then sees distant people less well.
+- **Same figures:** `npm --prefix web test` checks that the browser version gives the figures of `analytics.py` on both clips.
 
 </details>
 
@@ -191,7 +195,7 @@ npm --prefix web run dev
 npm --prefix web test
 ```
 
-Vérification avec les vrais modèles, sur un clip fabriqué à partir d'une photo :
+Check with the real models, on a clip made from a photo:
 
 ```powershell
 & $HOME\.venvs\space-retail\Scripts\python.exe scripts\check_models.py
@@ -199,21 +203,21 @@ Vérification avec les vrais modèles, sur un clip fabriqué à partir d'une pho
 
 </details>
 
-## Vie privée
+## Privacy
 
-Le traitement est local. Dans la vidéo annotée, le haut de chaque silhouette détectée est flouté (au moins 40 % de sa hauteur, davantage si un bras est levé, et jusqu'à toute la silhouette si le bas de l'image coupe la personne) ; une personne non détectée ne l'est pas. Vérifier la vidéo avant de la partager. La vidéo d'origine, elle, est conservée non floutée dans `data/uploads`. Filmer des clients relève du RGPD : information, base légale et durée de conservation sont à valider avant tout usage réel.
+Processing is local. In the annotated video, the top of each detected figure is blurred (at least 40% of its height, more if an arm is raised, and up to the whole figure if the bottom of the picture cuts the person off); a person who is not detected is not blurred. Check the video before sharing it. The original video is kept, unblurred, in `data/uploads`. Filming shoppers falls under the GDPR: notice, legal basis and retention period must be settled before any real use.
 
-## Licences et crédits
+## Licenses and credits
 
-Le code de ce dépôt est sous licence [AGPL-3.0](LICENSE). Les vidéos de démonstration gardent leur propre licence, indiquée dans [docs/mesures.md](docs/mesures.md) et au bas du site.
+The code in this repository is under the [AGPL-3.0](LICENSE) license. The demo videos keep their own licenses, listed in [docs/mesures.md](docs/mesures.md) and at the bottom of the site.
 
-Le modèle de rayons est annoncé sous licence MIT par son auteur, mais il dérive de YOLO11, donc d'Ultralytics. Ultralytics YOLO est sous AGPL-3.0, et les poids VideoMAE sont à usage non commercial. Pour un client payant, prévoir une licence Ultralytics et d'autres poids pour les actions.
+The shelf model is published as MIT by its author, but it derives from YOLO11, and so from Ultralytics. Ultralytics YOLO is under AGPL-3.0, and the VideoMAE weights are for non-commercial use. For a paying client, plan for an Ultralytics license and other weights for the actions.
 
-**Images de cette page :** scène de synthèse tirée de [PhysicalAI-SmartSpaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces), NVIDIA, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), éclaircie, avec trajectoires et zones ajoutées.
+**Pictures on this page:** computer-generated scene from [PhysicalAI-SmartSpaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces) by NVIDIA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license, brightened, with paths and zones added.
 
 <div align="center">
 <br>
 
-Réalisé par **[Abde](https://abde.live)** · [retail.abde.live](https://retail.abde.live)
+Made by **[Abde](https://abde.live)** · [retail.abde.live](https://retail.abde.live/)
 
 </div>

@@ -117,6 +117,6 @@ def test_blur_covers_where_a_fast_person_was_and_will_be():
 
 def test_insights_find_what_the_simulation_planted():
     titles = " | ".join(i.title for i in generate(Analysis(simulate_store())))
-    for expected in ("Hygiène : zone froide", "Épicerie : beaucoup de passage",
-                     "Surgelés : les clients hésitent", "Boissons : produits souvent reposés"):
+    for expected in ("Toiletries: cold spot", "Groceries: many pass",
+                     "Frozen food: people hesitate", "Drinks: products often put back"):
         assert expected in titles, titles

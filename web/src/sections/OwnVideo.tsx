@@ -13,8 +13,8 @@ const commands = [
 const copy = {
   title: { en: 'Use the full app', fr: 'Utilisez l’application complète' },
   lead: {
-    en: 'The live version above looks at 30 seconds. The app handles whole videos, sees distant people better, notices reaching arms and keeps your analyses. It runs on your computer too.',
-    fr: 'La version en direct ci-dessus se limite à 30 secondes. L’application traite des vidéos entières, voit mieux les personnes éloignées, repère les bras tendus et garde vos analyses. Elle aussi tourne sur votre ordinateur.',
+    en: 'The live version above looks at 30 seconds. The app handles whole videos, sees distant people better, notices reaching arms, keeps your analyses and compares two of them. It runs on your computer too.',
+    fr: 'La version en direct ci-dessus se limite à 30 secondes. L’application traite des vidéos entières, voit mieux les personnes éloignées, repère les bras tendus, garde vos analyses et en compare deux. Elle aussi tourne sur votre ordinateur.',
   },
   choose: { en: 'Choose a video', fr: 'Choisissez une vidéo' },
   chooseText: {
@@ -41,8 +41,8 @@ const copy = {
   altZones: { en: 'The app’s zone editor: four shelf zones outlined in blue on the shop floor', fr: 'L’éditeur de zones : quatre rayons entourés de bleu sur le sol du magasin' },
   altHeat: { en: 'The app’s dashboard: 40 paths, 70% stop at a shelf, and a heatmap of the shop floor', fr: 'Le tableau de bord : 40 trajectoires, 70 % s’arrêtent à un rayon, et la carte de chaleur du magasin' },
   caption: {
-    en: 'Zones and dashboard as the app shows them, for the supermarket clip. The app itself is in French: “Rayon” means shelf.',
-    fr: 'Zones et tableau de bord tels que l’application les affiche, pour l’extrait du supermarché.',
+    en: 'Zones and dashboard as the app shows them, for the supermarket clip.',
+    fr: 'Zones et tableau de bord tels que l’application les affiche, pour l’extrait du supermarché. Elle s’ouvre en anglais ; le français se choisit dans la barre latérale.',
   },
   install: { en: 'Install and start', fr: 'Installer et lancer' },
   installText: {
