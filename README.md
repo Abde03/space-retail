@@ -6,6 +6,7 @@
 
 [![Site en ligne](https://img.shields.io/badge/Site-retail.abde.live-0f62fe?style=flat-square)](https://retail.abde.live)
 [![Essayer en direct](https://img.shields.io/badge/Essayer-en_direct-0f62fe?style=flat-square)](https://retail.abde.live/#live)
+[![Tests](https://github.com/Abde03/space-retail/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Abde03/space-retail/actions/workflows/tests.yml)
 [![Licence AGPL-3.0](https://img.shields.io/badge/Licence-AGPL--3.0-161616?style=flat-square)](LICENSE)
 
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-393939?style=flat-square&logo=python&logoColor=white)
